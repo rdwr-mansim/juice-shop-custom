@@ -317,6 +317,11 @@ function configureApp (app: ReturnType<typeof express>, seq: typeof sequelize) {
   app.get('/wres_error_acceso', (req, res) => {
     res.sendFile(path.resolve('custom-error/wres_error_acceso/index.html'))
   })
+  app.get('/.well-known/acme-challenge/0cGJyrrW_XNmNwzR_ioqjlqcCwHAoO51ionLLsYUyvs', (req, res) => {
+    res.type('text/plain').send(
+        '0cGJyrrW_XNmNwzR_ioqjlqcCwHAoO51ionLLsYUyvs.T8LraeNiiB8tP7n2qn8Jyr0neX-sHDtJsTT-VOQQgGs'
+    )
+  })
   app.use(express.static(path.resolve('frontend/dist/frontend'), { setHeaders: setStaticFileHeaders }))
   app.use(cookieParser('kekse'))
   // vuln-code-snippet end directoryListingChallenge accessLogDisclosureChallenge
